@@ -140,6 +140,30 @@ struct CBinTree {
     void profundidad_stack() {
 
     }
+    /*
+     void profundidad_stack_pair(node<T>* root) {
+        std::stack<std::pair<node<T>*, int>> s;
+        int estado = 0;
+        s.push({ root, estado });
+
+        while (!s.empty()) {
+            if (s.top().second == 0) std::cout << s.top().first->val << " "; // preorder
+
+            if (s.top().first->nodes[0] && s.top().second == 0) {
+                s.top().second = 1;
+                s.push({ s.top().first->nodes[0], estado });
+                continue;
+            }
+            //if (s.top().second == 0 || s.top().second == 1) std::cout << s.top().first->val << " "; // inorder
+            if (s.top().first->nodes[1] && s.top().second != 2) {
+                s.top().second = 2;
+                s.push({ s.top().first->nodes[1], estado });
+                continue;
+            }
+            s.pop();
+        }
+    }
+    */
 
     int height(CNode<T>* root) {
         if (!root) return 0;
@@ -174,4 +198,5 @@ int main()
     t.level_queue(t.root);
     std::cout << "\n";
     t.level_queue2(t.root);
+
 }
